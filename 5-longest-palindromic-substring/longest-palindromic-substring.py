@@ -14,7 +14,7 @@ class Solution:
         # return ans
 
         # Looking for palindromes, starting from the centre to both sides
-        # 
+        # This will give O(n^2) time complexity
         max_len, start = 1, 0
         if not s:
             return 0
@@ -31,8 +31,8 @@ class Solution:
             return (right-left-1)
         
         for i in range(len(s)):
-            len1 = expand(i,i)
-            len2 = expand(i,i+1)
+            len1 = expand(i,i) # To check the odd number palindrome
+            len2 = expand(i,i+1) # To check the even number palindromes
             curr_len = max(len1, len2)
             if curr_len > max_len:
                 max_len = curr_len
